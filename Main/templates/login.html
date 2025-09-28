@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="{% static 'img/telegram.png' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-gray-900 font-sans text-white">
+    {% include 'messages.html' %}
+    <div class="max-w-[408px] px-6 py-12 flex flex-col">
+        <div class="flex justify-center">
+            <img class="w-32 h-32" src="https://web.telegram.org/a/telegram-logo.1b2bb5b107f046ea9325.svg"
+                alt="Telegram Logo">
+        </div>
+
+        <h1 class="text-3xl font-medium mt-7 mb-2 text-center">Telegram</h1>
+        <p class="text-gray-400 mb-12 text-center">Please confirm your country code and enter your phone number.</p>
+        <form method="post">
+            {% csrf_token %}
+            <!-- First Name -->
+            <div class="relative mb-6">
+                <input type="text" name="first_name" required
+                    class="peer w-full rounded-xl border-2 border-gray-500 bg-transparent p-4 text-white text-base outline-none focus:border-blue-500"
+                    placeholder=" " />
+                <label for="first_name" class="absolute left-4 top-4 text-gray-400 text-sm transition-all 
+                   peer-placeholder-shown:top-4 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-base 
+                   peer-focus:-top-2 peer-focus:text-blue-500 peer-focus:text-sm bg-gray-900 px-1">
+                    Your name
+                </label>
+            </div>
+
+            <!-- Last Name -->
+            <div class="relative mb-6">
+                <input type="text" name="last_name" required
+                    class="peer w-full rounded-xl border-2 border-gray-500 bg-transparent p-4 text-white text-base outline-none focus:border-blue-500"
+                    placeholder=" " />
+                <label for="last_name" class="absolute left-4 top-4 text-gray-400 text-sm transition-all 
+                   peer-placeholder-shown:top-4 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-base 
+                   peer-focus:-top-2 peer-focus:text-blue-500 peer-focus:text-sm bg-gray-900 px-1">
+                    Your last name
+                </label>
+            </div>
+
+            <!-- Email -->
+            <div class="relative mb-8">
+                <input type="email" name="email" required
+                    class="peer w-full rounded-xl border-2 border-gray-500 bg-transparent p-4 text-white text-base outline-none focus:border-blue-500"
+                    placeholder=" " />
+                <label for="phone" class="absolute left-4 top-4 text-gray-400 text-sm transition-all 
+                   peer-placeholder-shown:top-4 peer-placeholder-shown:text-gray-400 peer-placeholder-shown:text-base 
+                   peer-focus:-top-2 peer-focus:text-blue-500 peer-focus:text-sm bg-gray-900 px-1">
+                    Your Email
+                </label>
+            </div>
+            <button type="submit"
+                class="w-full mt-[40px] p-[10px] text-center bg-[#7B71C6] rounded-[12px] cursor-pointer inline-block">
+                <p class="text-white font-medium uppercase">Next</p>
+            </button>
+        </form>
+        <a href="{% url 'login-by-qr' %}"
+            class="mt-[40px] p-[10px] text-center hover:bg-[#28272E] rounded-[12px] cursor-pointer inline-block">
+            <p class="text-[#8774e1] font-medium uppercase">Login in by Qr code</p>
+        </a>
+    </div>
+</body>
+
+</html>

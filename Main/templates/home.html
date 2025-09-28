@@ -1,0 +1,699 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .scrollbar {
+        scrollbar-width: thin;
+        scrollbar-color: #4b5563 #1f2937;
+    }
+
+    .scrollbar::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .scrollbar::-webkit-scrollbar-track {
+        background: #1f2937;
+    }
+
+    .scrollbar::-webkit-scrollbar-thumb {
+        background-color: #4b5563;
+        border-radius: 10px;
+    }
+</style>
+<!-- sidebar -->
+<div class="w-[72px] h-screen bg-gray-900 fixed top-0 left-0">
+    <div id="bars" class="w-full h-[70px] flex items-center justify-center cursor-pointer">
+        <i class="bi bi-list text-gray-400 text-[30px]"></i>
+    </div>
+    <div class="w-full h-[70px] bg-gray-800 flex flex-col items-center justify-center cursor-pointer p-[4px]">
+        <i class="bi bi-chat-fill text-gray-400 text-[25px]"></i>
+        <p class="text-gray-400 text-[12px] font-medium">Chatlar</p>
+    </div>
+    <div class="w-full h-[70px] flex flex-col items-center justify-center cursor-pointer p-[4px]">
+        <i class="bi bi-person-circle text-gray-400 text-[25px]"></i>
+        <p class="text-gray-400 text-[12px] font-medium">Kontaktlar</p>
+    </div>
+    <div class="w-full h-[70px] flex flex-col items-center justify-center cursor-pointer p-[4px]">
+        <svg class="text-gray-400" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="M21 10.975V8a2 2 0 0 0-2-2h-6V4.688c.305-.274.5-.668.5-1.11a1.5 1.5 0 0 0-3 0c0 .442.195.836.5 1.11V6H5a2 2 0 0 0-2 2v2.998l-.072.005A1 1 0 0 0 2 12v2a1 1 0 0 0 1 1v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a1 1 0 0 0 1-1v-1.938a1 1 0 0 0-.072-.455c-.202-.488-.635-.605-.928-.632M7 12c0-1.104.672-2 1.5-2s1.5.896 1.5 2s-.672 2-1.5 2S7 13.104 7 12m8.998 6c-1.001-.003-7.997 0-7.998 0v-2s7.001-.002 8.002 0zm-.498-4c-.828 0-1.5-.896-1.5-2s.672-2 1.5-2s1.5.896 1.5 2s-.672 2-1.5 2" />
+        </svg>
+        <p class="text-gray-400 text-[12px] font-medium">Botlar</p>
+    </div>
+    <div class="w-full h-[70px] flex flex-col items-center justify-center cursor-pointer p-[4px]">
+        <i class="bi bi-folder-fill text-gray-400 text-[25px]"></i>
+        <p class="text-gray-400 text-[12px] font-medium">Ishlar</p>
+    </div>
+    <div class="w-full h-[70px] flex flex-col items-center justify-center cursor-pointer p-[4px]">
+        <svg class="text-gray-400" xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 256 256">
+            <path fill="currentColor"
+                d="M40 88h33a32 32 0 0 0 62 0h81a8 8 0 0 0 0-16h-81a32 32 0 0 0-62 0H40a8 8 0 0 0 0 16m64-24a16 16 0 1 1-16 16a16 16 0 0 1 16-16m112 104h-17a32 32 0 0 0-62 0H40a8 8 0 0 0 0 16h97a32 32 0 0 0 62 0h17a8 8 0 0 0 0-16m-48 24a16 16 0 1 1 16-16a16 16 0 0 1-16 16" />
+        </svg>
+        <p class="text-gray-400 text-[12px] font-medium">Tahrirlash</p>
+    </div>
+</div>
+<!-- sidebar 2 -->
+<div id="sidebar-2"
+    class="w-[275px] h-screen bg-gray-900 fixed top-0 left-0 z-50 -translate-x-full transition-all duration-300">
+    <div class="w-full h-[140px] p-[20px] border-b-[1px] border-black">
+        <div>
+            {% if current_user.profile_picture %}
+            <img src="{{ current_user.profile_picture.url }}" alt="Avatar"
+                class="w-[50px] h-[50px] object-cover rounded-full">
+            {% else %}
+            <img src="https://scontent.ftas3-1.fna.fbcdn.net/v/t1.6435-9/181489548_489416562495427_7998336498040205647_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=8sAM1TFj4PIQ7kNvwHZ85ez&_nc_oc=Adn7vZvQXmRIdP1Lm8HutGviMlqm4g6HzxBqNb1bPzUoPrc2TFZw240kd31bN3_GEH0&_nc_zt=23&_nc_ht=scontent.ftas3-1.fna&_nc_gid=zKx8E9-H4ZdimPyz9QDrhg&oh=00_AfV7Ylxssjy3_hoK2L-kiEbbLw2aQzvuv4AlLMJ2T3EDtg&oe=68DC9EC5"
+                alt="Default Avatar" class="w-[50px] h-[50px] object-cover rounded-full">
+            {% endif %}
+        </div>
+        <h2 class="text-gray-200 font-medium text-[14px] mt-[10px]">
+            {% if current_user.is_authenticated %}
+            {{ current_user.first_name }} {{ current_user.last_name }}
+            {% else %}
+            Guest
+            {% endif %}
+        </h2>
+
+
+        <div class="w-full flex items-center justify-between mt-[5px] cursor-pointer">
+            <a href="#" class="text-blue-500 hover:underline">Set Emoji Status</a>
+            <i class="bi bi-chevron-down text-gray-300"></i>
+        </div>
+    </div>
+    <div class="w-full h-[60px] flex items-center justify-center border-b-[1px] border-black py-[10px]">
+        <div class="w-full h-full flex items-center justify-start cursor-pointer hover:bg-gray-800 p-[10px]">
+            <i class="bi bi-archive text-gray-400 text-[20px] p-[8px]"></i>
+            <p class="text-gray-400 text-[14px] font-medium ml-[10px]">Arxivlangan chatlar</p>
+        </div>
+    </div>
+    <div class="w-full h-[100px] flex flex-col items-center justify-center border-b-[1px] border-black py-[10px]">
+        <div id="myprofile-btn"
+            class="w-full h-[40px] flex items-center justify-start cursor-pointer hover:bg-gray-800 p-[10px]">
+            <i class="bi bi-person-circle text-gray-400 text-[20px] p-[8px]"></i>
+            <p class="text-gray-400 text-[14px] font-medium ml-[10px]">Mening Profilim</p>
+        </div>
+        <div class="w-full h-[40px] flex items-center justify-start cursor-pointer hover:bg-gray-800 p-[10px]">
+            <svg class="text-gray-400 m-[8px]" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                viewBox="0 0 24 24">
+                <g fill="none" stroke="currentColor" stroke-width="1">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 8h4" />
+                    <path stroke-width="1.5"
+                        d="M20.833 9h-2.602C16.446 9 15 10.343 15 12s1.447 3 3.23 3h2.603c.084 0 .125 0 .16-.002c.54-.033.97-.432 1.005-.933c.002-.032.002-.071.002-.148v-3.834c0-.077 0-.116-.002-.148c-.036-.501-.465-.9-1.005-.933C20.959 9 20.918 9 20.834 9Z" />
+                    <path stroke-width="1.5"
+                        d="M20.965 9c-.078-1.872-.328-3.02-1.137-3.828C18.657 4 16.771 4 13 4h-3C6.229 4 4.343 4 3.172 5.172S2 8.229 2 12s0 5.657 1.172 6.828S6.229 20 10 20h3c3.771 0 5.657 0 6.828-1.172c.809-.808 1.06-1.956 1.137-3.828" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.991 12h.01" />
+                </g>
+            </svg>
+            <p class="text-gray-400 text-[14px] font-medium ml-[10px]">Hamyon</p>
+        </div>
+    </div>
+    <div class="w-full h-auto flex flex-col items-center justify-center py-[10px]">
+        <div class="w-full h-[40px] flex items-center justify-start cursor-pointer hover:bg-gray-800 p-[10px]">
+            <i class="bi bi-people text-gray-400 text-[20px] p-[8px]"></i>
+            <p class="text-gray-400 text-[14px] font-medium ml-[10px]">Yangi Guruh</p>
+        </div>
+        <div class="w-full h-[40px] flex items-center justify-start cursor-pointer hover:bg-gray-800 p-[10px]">
+            <svg class="text-gray-400 m-[8px]" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                viewBox="0 0 24 24">
+                <path fill="none" stroke="currentColor" stroke-width="1.5"
+                    d="M14 14V6m0 8l6.102 3.487a.6.6 0 0 0 .898-.52V3.033a.6.6 0 0 0-.898-.521L14 6m0 8H7a4 4 0 1 1 0-8h7M7.757 19.3L7 14h4l.677 4.74a1.98 1.98 0 0 1-3.92.56Z" />
+            </svg>
+            <p class="text-gray-400 text-[14px] font-medium ml-[10px]">Yangi Kanal</p>
+        </div>
+        <div class="w-full h-[40px] flex items-center justify-start cursor-pointer hover:bg-gray-800 p-[10px]">
+            <i class="bi bi-person text-gray-400 text-[20px] p-[8px]"></i>
+            <p class="text-gray-400 text-[14px] font-medium ml-[10px]">Kontaktlar</p>
+        </div>
+        <div class="w-full h-[40px] flex items-center justify-start cursor-pointer hover:bg-gray-800 p-[10px]">
+            <i class="bi bi-telephone text-gray-400 text-[20px] p-[8px]"></i>
+            <p class="text-gray-400 text-[14px] font-medium ml-[10px]">Qong'oroqlar</p>
+        </div>
+        <div class="w-full h-[40px] flex items-center justify-start cursor-pointer hover:bg-gray-800 p-[10px]">
+            <i class="bi bi-bookmark text-gray-400 text-[20px] p-[8px]"></i>
+            <p class="text-gray-400 text-[14px] font-medium ml-[10px]">Saqlangan Xabarlar</p>
+        </div>
+        <div
+            class="flex items-center justify-between w-full h-10 cursor-pointer hover:bg-gray-800 p-[10px] text-[20px]">
+            <!-- Chap taraf (ikon + matn) -->
+            <div class="flex items-center p-[10px]">
+                <i class="bi bi-moon text-gray-400"></i>
+                <p class="text-gray-400 text-[14px] font-medium ml-2">Tungi Rejim</p>
+            </div>
+
+            <!-- Switch (35px x 20px) -->
+            <label class="relative inline-block w-[35px] h-[20px] cursor-pointer">
+                <!-- Checkbox -->
+                <input type="checkbox" class="peer hidden" />
+
+                <!-- Slider -->
+                <span class="absolute inset-0 rounded-full bg-gray-300 transition-all duration-300 ease-in-out
+           peer-checked:bg-blue-500
+           before:content-[''] before:absolute before:top-[2px] before:left-[2px]
+           before:w-[16px] before:h-[16px] before:bg-white before:rounded-full
+           before:shadow-[1px_0_4px_rgba(0,0,0,0.2)]
+           before:transition-all before:duration-300 before:ease-in-out
+           peer-checked:before:translate-x-[15.5px]
+           peer-checked:before:shadow-[-1px_0_4px_rgba(0,0,0,0.2)]">
+                </span>
+            </label>
+        </div>
+    </div>
+    <div class="w-full h-auto p-[20px] mt-auto text-gray-400 text-[14px] absolute bottom-0 left-0">
+        <div>
+            <a href="#" class="hover:underline">Telegram Desktop</a>
+        </div>
+        <div class="mt-[5px] flex gap-1">
+            <a href="#" class="hover:underline">Version 6.0.2 x64</a>
+            <span>-</span>
+            <a href="#" class="hover:underline">About</a>
+        </div>
+    </div>
+</div>
+<!-- bg black -->
+<div id="bg-black" class="hidden w-full h-screen bg-[rgba(0,0,0,0.5)] absolute top-0 left-0 z-40">
+</div>
+<div id="myprofile"
+    class="w-[390px] h-[445px] bg-gray-800 rounded-[15px] overflow-hidden fixed top-[5%] left-[35%] z-50 hidden">
+    <!-- Header Section -->
+    <div class="p-6 text-white">
+        <div class="flex items-center justify-between">
+            <h1 class="text-xl font-bold">My Profile</h1>
+            <div class="flex items-center justify-center gap-5 cursor-pointer">
+                <svg id="myProfileEdit" class="text-gray-400 hover:text-gray-200" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                    viewBox="0 0 16 16">
+                    <path fill="currentColor"
+                        d="M12.6 0c.703 0 1.37.275 1.86.772l.751.751c.497.497.772 1.16.772 1.86c0 .703-.275 1.37-.771 1.86l-10.5 10.6a.5.5 0 0 1-.355.148H.487a.5.5 0 0 1-.5-.5v-3.75a.5.5 0 0 1 .146-.353l10.6-10.6a2.62 2.62 0 0 1 1.86-.772zM9.73 3.2L.99 11.96V15h3.16l8.65-8.73zM12.6 1c-.438 0-.847.17-1.16.479l-1.01 1.01l3.07 3.07l1.01-1.01c.271-.271.435-.618.472-.994l.008-.163c0-.437-.17-.847-.48-1.16l-.75-.751a1.62 1.62 0 0 0-1.16-.479z" />
+                </svg>
+                <i id="myProfileClose" class="bi bi-x-lg text-gray-400 hover:text-gray-200"></i>
+            </div>
+        </div>
+        <div class="flex items-center mt-4">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center">
+                {% if current_user.profile_picture %}
+                <img src="{{ current_user.profile_picture.url }}" alt="Avatar"
+                    class="w-[80px] h-[80px] object-cover rounded-full">
+                {% else %}
+                <img class="w-[64px] h-[64px] object-cover rounded-full"
+                    src="https://scontent.ftas3-1.fna.fbcdn.net/v/t1.6435-9/181489548_489416562495427_7998336498040205647_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=8sAM1TFj4PIQ7kNvwHZ85ez&_nc_oc=Adn7vZvQXmRIdP1Lm8HutGviMlqm4g6HzxBqNb1bPzUoPrc2TFZw240kd31bN3_GEH0&_nc_zt=23&_nc_ht=scontent.ftas3-1.fna&_nc_gid=zKx8E9-H4ZdimPyz9QDrhg&oh=00_AfV7Ylxssjy3_hoK2L-kiEbbLw2aQzvuv4AlLMJ2T3EDtg&oe=68DC9EC5"
+                    alt="Default Avatar">
+                {% endif %}
+            </div>
+            <div class="ml-4">
+                <h2 class="text-xl font-semibold">{{ current_user.first_name }} {{ current_user.last_name }}</h2>
+                <p class="text-blue-100 text-sm">{{ current_user.last_login }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="border-t-[5px] border-gray-600"></div>
+
+    <!-- Contact Information -->
+    <div class="p-6 space-y-4">
+        <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full text-gray-400  mr-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24">
+                    <path fill="currentColor"
+                        d="M11.5 16.5h1V11h-1zm.5-6.923q.262 0 .439-.177t.176-.439t-.177-.438T12 8.346t-.438.177t-.177.439t.177.438t.438.177M12.003 21q-1.867 0-3.51-.708q-1.643-.709-2.859-1.924t-1.925-2.856T3 12.003t.709-3.51Q4.417 6.85 5.63 5.634t2.857-1.925T11.997 3t3.51.709q1.643.708 2.859 1.922t1.925 2.857t.709 3.509t-.708 3.51t-1.924 2.859t-2.856 1.925t-3.509.709M12 20q3.35 0 5.675-2.325T20 12t-2.325-5.675T12 4T6.325 6.325T4 12t2.325 5.675T12 20m0-8" />
+                </svg>
+            </div>
+            <div>
+                {% if current_user.phone_number %}
+                <p class="font-medium text-white">{{ current_user.phone_number }}</p>
+                {% else %}
+                <p class="font-medium text-white">No phone number provided</p>
+                {% endif %}
+                <p class="text-gray-600 text-sm">Mobile</p>
+            </div>
+        </div>
+
+        <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full mr-3">
+            </div>
+            <div>
+                <p class="text-gray-400">{{ current_user.bio }}</p>
+                <p class="text-gray-600 text-sm">Bio</p>
+            </div>
+        </div>
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <div class="w-10 h-10 mr-3">
+                </div>
+                <div>
+
+                    <p class="font-medium text-blue-500 cursor-pointer">@{{ current_user.username }}</p>
+                    <p class="text-gray-500 text-sm">Username</p>
+                </div>
+            </div>
+            <div class="cursor-pointer">
+                <svg class="text-blue-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    viewBox="0 0 24 24">
+                    <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M19 20h1m-4 0h-2v-3m3 0h3v-3h-1m-5 0h2M4 17c0-.932 0-1.398.152-1.766a2 2 0 0 1 1.082-1.082C5.602 14 6.068 14 7 14s1.398 0 1.766.152c.49.203.879.592 1.082 1.082c.152.368.152.834.152 1.766s0 1.398-.152 1.765a2 2 0 0 1-1.082 1.083C8.398 20 7.932 20 7 20s-1.398 0-1.766-.152a2 2 0 0 1-1.082-1.082C4 18.398 4 17.932 4 17M14 7c0-.932 0-1.398.152-1.766a2 2 0 0 1 1.082-1.082C15.602 4 16.068 4 17 4s1.398 0 1.766.152c.49.203.879.592 1.082 1.082C20 5.602 20 6.068 20 7s0 1.398-.152 1.765a2 2 0 0 1-1.082 1.083C18.398 10 17.932 10 17 10s-1.398 0-1.766-.152a2 2 0 0 1-1.082-1.082C14 8.398 14 7.932 14 7M4 7c0-.932 0-1.398.152-1.766a2 2 0 0 1 1.082-1.082C5.602 4 6.068 4 7 4s1.398 0 1.766.152c.49.203.879.592 1.082 1.082C10 5.602 10 6.068 10 7s0 1.398-.152 1.765a2 2 0 0 1-1.082 1.083C8.398 10 7.932 10 7 10s-1.398 0-1.766-.152a2 2 0 0 1-1.082-1.082C4 8.398 4 7.932 4 7" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stories Section -->
+    <div class="p-6 border-t-[5px] border-gray-600">
+        <p class="text-gray-500 text-center">Your stories will be here.</p>
+    </div>
+</div>
+<div id="myprofileEditPage" class="w-[390px] h-auto bg-gray-800 rounded-[15px] fixed top-[5%] left-[35%] z-50 p-[10px] hidden">
+    <div class="flex items-center justify-between">
+        <div class="flex items-center gap-6">
+            <i id="myProfileEditBack" class="bi bi-arrow-left-short text-gray-400 text-[34px] cursor-pointer"></i>
+            <p class="text-white font-medium cursor-default text-[18px]">Info</p>
+        </div>
+        <div class="flex items-center gap-4">
+            <svg class="text-gray-400 cursor-pointer" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                viewBox="0 0 24 24">
+                <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 20h1m-4 0h-2v-3m3 0h3v-3h-1m-5 0h2M4 17c0-.932 0-1.398.152-1.766a2 2 0 0 1 1.082-1.082C5.602 14 6.068 14 7 14s1.398 0 1.766.152c.49.203.879.592 1.082 1.082c.152.368.152.834.152 1.766s0 1.398-.152 1.765a2 2 0 0 1-1.082 1.083C8.398 20 7.932 20 7 20s-1.398 0-1.766-.152a2 2 0 0 1-1.082-1.082C4 18.398 4 17.932 4 17M14 7c0-.932 0-1.398.152-1.766a2 2 0 0 1 1.082-1.082C15.602 4 16.068 4 17 4s1.398 0 1.766.152c.49.203.879.592 1.082 1.082C20 5.602 20 6.068 20 7s0 1.398-.152 1.765a2 2 0 0 1-1.082 1.083C18.398 10 17.932 10 17 10s-1.398 0-1.766-.152a2 2 0 0 1-1.082-1.082C14 8.398 14 7.932 14 7M4 7c0-.932 0-1.398.152-1.766a2 2 0 0 1 1.082-1.082C5.602 4 6.068 4 7 4s1.398 0 1.766.152c.49.203.879.592 1.082 1.082C10 5.602 10 6.068 10 7s0 1.398-.152 1.765a2 2 0 0 1-1.082 1.083C8.398 10 7.932 10 7 10s-1.398 0-1.766-.152a2 2 0 0 1-1.082-1.082C4 8.398 4 7.932 4 7" />
+            </svg>
+            <i id="myProfileEditClose" class="bi bi-x-lg text-gray-400 cursor-pointer"></i>
+        </div>
+    </div>
+    <div class="flex items-center justify-center p-[10px] relative">
+        {% if current_user.profile_picture %}
+        <img src="{{ current_user.profile_picture.url }}" alt="Avatar"
+            class="w-[100px] h-[100px] object-cover rounded-full">
+        {% else %}
+        <img class="w-[100px] h-[100px] object-cover rounded-full"
+            src="https://scontent.ftas3-1.fna.fbcdn.net/v/t1.6435-9/181489548_489416562495427_7998336498040205647_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=8sAM1TFj4PIQ7kNvwHZ85ez&_nc_oc=Adn7vZvQXmRIdP1Lm8HutGviMlqm4g6HzxBqNb1bPzUoPrc2TFZw240kd31bN3_GEH0&_nc_zt=23&_nc_ht=scontent.ftas3-1.fna&_nc_gid=zKx8E9-H4ZdimPyz9QDrhg&oh=00_AfV7Ylxssjy3_hoK2L-kiEbbLw2aQzvuv4AlLMJ2T3EDtg&oe=68DC9EC5"
+            alt="Default Avatar">
+        {% endif %}
+        <div
+            class="w-[30px] h-[30px] rounded-full bg-blue-500 flex items-center justify-center absolute bottom-[15px] right-[130px] cursor-pointer">
+            <i class="bi bi-camera-fill text-white text-[18px]"></i>
+        </div>
+    </div>
+</div>
+<!-- Main sidebar 3 -->
+<div class="w-[371px] ml-[72px] h-screen bg-gray-800">
+    <!-- Search bar -->
+    <nav class="w-full h-[70px] bg-gray-800 p-[20px] flex items-center justify-center">
+        <div class="w-full h-[36px] bg-gray-700 rounded-full relative">
+            <input type="text" placeholder="Qidirish"
+                class="w-full h-[36px] bg-gray-700 rounded-full text-gray-300 text-[14px] placeholder-gray-400 p-[10px] focus:outline-none" />
+            <div class="flex items-center justify-center  absolute top-[3px] right-[10px] cursor-pointer">
+                <div class="flex items-center justify-center -space-x-2">
+                    <div
+                        class="w-[32px] h-[32px] rounded-full flex items-center justify-center bg-gradient-to-tr from-green-500 via-green-400 to-blue-400 relative z-30">
+                        <img class="w-[28px] h-[28px] rounded-full object-cover relative z-30"
+                            src="https://i.pinimg.com/736x/94/20/e8/9420e825650ea5b8e1aa0346474140e7.jpg" alt="">
+                    </div>
+                    <img class="w-[26px] h-[26px] rounded-full object-cover relative z-20"
+                        src="https://i.pinimg.com/736x/94/20/e8/9420e825650ea5b8e1aa0346474140e7.jpg" alt="">
+                    <img class="w-[24px] h-[24px] rounded-full object-cover relative z-10"
+                        src="https://i.pinimg.com/736x/94/20/e8/9420e825650ea5b8e1aa0346474140e7.jpg" alt="">
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Chat lists -->
+    <div class="w-full h-[70px] flex items-center justify-center cursor-pointer hover:bg-gray-700">
+        <div class="w-[67px] h-full flex items-center justify-center">
+            <img class="w-[50px] h-[50px] rounded-full object-cover"
+                src="https://i.pinimg.com/736x/94/20/e8/9420e825650ea5b8e1aa0346474140e7.jpg" alt="">
+        </div>
+        <div class="w-[304px] h-full p-[10px]">
+            <div class="flex items-center justify-between">
+                <p class="text-gray-300 font-medium text-[16px]"><i class="bi bi-people-fill"></i> xeyterlar</p>
+                <p class="text-gray-400 text-[12px] font-medium">12:45 PM</p>
+            </div>
+            <div class="flex items-center justify-between mt-[5px]">
+                <p class="text-gray-300 text-[10.5px] font-medium ">Humoyun aka: buyurtma berish va amdin panelga tus...
+                </p>
+                <i class="bi bi-pin-angle-fill text-gray-400 text-[12px]"></i>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- main -->
+<div
+    class="w-[837px] h-screen bg-gray-900 fixed top-0 right-0 p-[10px] flex flex-col overflow-y-auto overflow-x-hidden">
+    <!-- About nav -->
+    <div
+        class="w-[837px] h-[70px] absolute top-0 right-0 z-10 bg-gray-800 p-[10px] flex items-center justify-between border-l-[1px] border-b-[1px] border-black">
+        <div class="w-full flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <img class="w-[50px] h-[50px] rounded-full object-cover"
+                    src="https://i.pinimg.com/736x/94/20/e8/9420e825650ea5b8e1aa0346474140e7.jpg" alt="">
+                <div>
+                    <p class="text-white font-medium text-[16px]">Group Name</p>
+                    <p class="text-gray-400 text-[12px]">9 members</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4 text-[20px] text-gray-400">
+                <i class="bi bi-search cursor-pointer"></i>
+                <i class="bi bi-chat-square-text cursor-pointer"></i>
+                <svg class="cursor-pointer transform rotate-90" xmlns="http://www.w3.org/2000/svg" width="24"
+                    height="24" viewBox="0 0 24 24">
+                    <path fill="currentColor"
+                        d="M6.25 3A3.25 3.25 0 0 0 3 6.25v11.5A3.25 3.25 0 0 0 6.25 21h11.5A3.25 3.25 0 0 0 21 17.75V6.25A3.25 3.25 0 0 0 17.75 3zM19.5 7h-15v-.75c0-.966.784-1.75 1.75-1.75h11.5c.966 0 1.75.784 1.75 1.75zm-15 1.5h15v9.25a1.75 1.75 0 0 1-1.75 1.75H6.25a1.75 1.75 0 0 1-1.75-1.75z" />
+                </svg>
+                <i class="bi bi-three-dots-vertical cursor-pointer"></i>
+            </div>
+        </div>
+    </div>
+    <!-- Chat box -->
+    <div id="chat-box" class="w-[837px] h-screen pb-[60px] bg-gray-900 overflow-y-auto space-y-2 scrollbar p-[10px]">
+        <div
+            class="w-[120px] h-auto p-[2px] flex items-center mx-auto justify-center bg-gray-700 rounded-full mt-[100px]">
+            <p class="text-white text-[12px] font-medium">Bu guruh yaratildi.</p>
+        </div>
+        <div id="tdbox" class="w-[100px] h-[300px] bg-blue-500 hidden">
+
+        </div>
+    </div>
+    <!-- Typing Message -->
+    <div
+        class="w-[837px] h-auto max-h-[200px] bg-gray-800 fixed bottom-0 right-0 border-l-[1px] border-black flex items-center justify-center gap-2 px-2">
+
+        <!-- Clip icon -->
+        <div class="w-[30px] h-[50px] flex items-center justify-center cursor-pointer">
+            <i class="bi bi-paperclip transform -rotate-[140deg] text-gray-500 text-[22px] hover:text-gray-400"></i>
+        </div>
+        <!-- Textarea -->
+        <textarea id="messageInput" rows="1"
+            class="flex-1 p-[10px] text-gray-300 resize-none overflow-hidden bg-gray-800 focus:outline-none transition max-h-[200px]"
+            autocomplete="off" placeholder="Xabar yozing..."></textarea>
+
+        <!-- Icons -->
+        <div class="flex items-center gap-2">
+            <i class="bi bi-emoji-smile text-gray-500 text-[22px] hover:text-gray-400 cursor-pointer"></i>
+            <i id="mic" class="bi bi-mic text-gray-500 text-[22px] hover:text-gray-400 cursor-pointer"></i>
+            <svg id="send-btn" class="text-[20px] text-blue-500 transform rotate-45 cursor-pointer hidden"
+                xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                <path fill="currentColor"
+                    d="M20.04 2.323c1.016-.355 1.992.621 1.637 1.637l-5.925 16.93c-.385 1.098-1.915 1.16-2.387.097l-2.859-6.432l4.024-4.025a.75.75 0 0 0-1.06-1.06l-4.025 4.024l-6.432-2.859c-1.063-.473-1-2.002.097-2.387z" />
+            </svg>
+        </div>
+    </div>
+</div>
+
+<script>
+    const myProfileEditBack = document.getElementById("myProfileEditBack");
+    const myprofileedit = document.getElementById("myprofileEditPage");
+    const myProfileEditBtn = document.getElementById("myProfileEdit");
+    const myProfileEditClose = document.getElementById("myProfileEditClose");
+
+    myProfileEditBtn.addEventListener("click", () => {
+        myprofileedit.classList.toggle("hidden");
+        myProfile.classList.add("hidden");
+    });
+
+    myProfileEditClose.addEventListener("click", () => {
+        myprofileedit.classList.add("hidden");
+        myProfile.classList.remove("hidden");
+    });
+
+    myProfileEditBack.addEventListener("click", () => {
+        myprofileedit.classList.add("hidden");
+        myProfile.classList.remove("hidden");
+    });
+
+    const myProfile = document.getElementById("myprofile");
+    const myProfileBtn = document.getElementById("myprofile-btn");
+    const myProfileClose = document.getElementById("myProfileClose");
+
+    myProfileBtn.addEventListener("click", () => {
+        myProfile.classList.toggle("hidden");
+    });
+
+    myProfileClose.addEventListener("click", () => {
+        myProfile.classList.add("hidden");
+    });
+
+    const first_name = "{{ request.user.first_name }}";
+    const last_name = "{{ request.user.last_name }}";
+    const roomName = "{{ room_name|default:'default' }}";
+
+    const chatBox = document.getElementById("chat-box");
+    const input = document.getElementById("messageInput");
+    const mic = document.getElementById("mic");
+    const sendBtn = document.getElementById("send-btn");
+    const canvas = document.getElementById("audioVisualizer");
+
+    // Default avatar
+    const DEFAULT_AVATAR = "https://scontent.ftas3-1.fna.fbcdn.net/v/t1.6435-9/181489548_489416562495427_7998336498040205647_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=8sAM1TFj4PIQ7kNvwHZ85ez&_nc_oc=Adn7vZvQXmRIdP1Lm8HutGviMlqm4g6HzxBqNb1bPzUoPrc2TFZw240kd31bN3_GEH0&_nc_zt=23&_nc_ht=scontent.ftas3-1.fna&_nc_gid=zKx8E9-H4ZdimPyz9QDrhg&oh=00_AfV7Ylxssjy3_hoK2L-kiEbbLw2aQzvuv4AlLMJ2T3EDtg&oe=68DC9EC5";
+
+    // WebSocket
+    const chatSocket = new WebSocket(`ws://${window.location.host}/ws/chat/${roomName}/`);
+
+    // Audio yozish uchun
+    let mediaRecorder;
+    let audioChunks = [];
+    let isRecording = false;
+    let audioContext, analyser, source;
+
+    // Qurilma vaqtini olish
+    function getLocalTime() {
+        const now = new Date();
+        return now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    // Visualizer start
+    function startVisualizer(stream) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        analyser = audioContext.createAnalyser();
+        source = audioContext.createMediaStreamSource(stream);
+        source.connect(analyser);
+        analyser.fftSize = 256;
+
+        const bufferLength = analyser.frequencyBinCount;
+        const dataArray = new Uint8Array(bufferLength);
+
+        function draw() {
+            if (!canvas) return;
+            requestAnimationFrame(draw);
+            analyser.getByteFrequencyData(dataArray);
+            const ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const barWidth = (canvas.width / bufferLength) * 2.5;
+            let x = 0;
+            for (let i = 0; i < bufferLength; i++) {
+                const barHeight = dataArray[i] / 2;
+                ctx.fillStyle = 'lime';
+                ctx.fillRect(x, canvas.height - barHeight, barWidth, barHeight);
+                x += barWidth + 1;
+            }
+        }
+        draw();
+    }
+
+    // Visualizer stop
+    function stopVisualizer() {
+        if (audioContext) {
+            audioContext.close();
+            audioContext = null;
+        }
+        if (canvas) {
+            const ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    }
+
+    // Recording start
+    function startRecording() {
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+            mediaRecorder = new MediaRecorder(stream);
+            audioChunks = [];
+
+            mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+            mediaRecorder.onstop = () => {
+                const blob = new Blob(audioChunks, { type: 'audio/webm' });
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const base64Audio = e.target.result;
+                    chatSocket.send(JSON.stringify({
+                        first_name,
+                        last_name,
+                        message: input.value.trim(),
+                        audio: base64Audio
+                    }));
+                    input.value = "";
+                    stopVisualizer();
+                    mic.classList.remove("hidden");
+                    sendBtn.classList.add("hidden");
+                };
+                reader.readAsDataURL(blob);
+            };
+
+            mediaRecorder.start();
+            isRecording = true;
+            mic.classList.add("hidden");
+            sendBtn.classList.remove("hidden");
+            startVisualizer(stream);
+        });
+    }
+
+    // Recording stop
+    function stopRecording() {
+        if (mediaRecorder && isRecording) {
+            mediaRecorder.stop();
+            isRecording = false;
+        }
+    }
+
+    // Recording cancel
+    function cancelRecording() {
+        if (mediaRecorder && isRecording) {
+            mediaRecorder.stop();
+            isRecording = false;
+            audioChunks = [];
+            stopVisualizer();
+            mic.classList.remove("hidden");
+            sendBtn.classList.add("hidden");
+        }
+    }
+
+    // Xabarlarni qabul qilish
+    chatSocket.onmessage = e => {
+        const data = JSON.parse(e.data);
+        const isMine = data.first_name === first_name && data.last_name === last_name;
+
+        // Vaqtni serverdan olish (agar bo‘lmasa local vaqt ishlatiladi)
+        const time = data.created_at
+            ? new Date(data.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+            : getLocalTime();
+
+        const msgDiv = document.createElement("div");
+        const audioHtml = data.audio ? `<audio controls src="${data.audio}"></audio>` : "";
+
+        if (isMine) {
+            msgDiv.className = "msg flex justify-end mt-[10px]";
+            msgDiv.innerHTML = `
+        <div class="max-w-[440px] h-auto flex items-center justify-between">
+            <div class="max-w-[430px] min-w-[100px] h-auto bg-blue-700 rounded-t-[15px] rounded-bl-[15px] p-[8px] pb-0 break-words">
+                <p class="text-white">${data.message}</p>
+                ${audioHtml}
+                <div class="flex justify-end items-center gap-1 mt-1">
+                    <p class="text-gray-400 text-[12px] font-medium">${time}</p>
+                    <i class="bi bi-check2-all text-gray-400"></i>
+                </div>
+            </div>
+        </div>
+    `;
+        } else {
+            msgDiv.className = "flex justify-start mt-[10px]";
+            msgDiv.innerHTML = `
+        <div class="max-w-[480px] h-auto flex items-center gap-2">
+            <img class="w-[40px] h-[40px] rounded-full object-cover mt-auto"
+                 src="${data.avatar || DEFAULT_AVATAR}" alt="Avatar">
+            <div class="max-w-[430px] min-w-[100px] h-auto bg-gray-800 rounded-t-[15px] rounded-br-[15px] p-[8px] pb-[4px] break-words">
+                <p class="text-green-300 font-medium text-[14px]">${data.first_name} ${data.last_name}</p>
+                <p class="text-white">${data.message}</p>
+                ${audioHtml}
+                <div class="flex justify-end mt-1">
+                    <p class="text-gray-400 text-[12px] font-medium">${time}</p>
+                </div>
+            </div>
+        </div>
+    `;
+        }
+
+        chatBox.appendChild(msgDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    };
+
+
+    // Text yuborish
+    function sendMessage() {
+        const msg = input.value.trim();
+        if (msg !== "" && chatSocket.readyState === WebSocket.OPEN && !isRecording) {
+            chatSocket.send(JSON.stringify({ first_name, last_name, message: msg }));
+            input.value = "";
+            sendBtn.classList.add("hidden");
+            mic.classList.remove("hidden");
+            adjustTextareaHeight();
+        }
+    }
+
+    // Eventlar
+    sendBtn.addEventListener("click", () => {
+        if (isRecording) stopRecording();
+        else sendMessage();
+    });
+
+    input.addEventListener("keydown", e => {
+        if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            if (isRecording) stopRecording();
+            else sendMessage();
+        }
+    });
+
+    mic.addEventListener("click", startRecording);
+
+    // Textarea balandligi
+    function adjustTextareaHeight() {
+        input.style.height = "auto";
+        input.style.height = input.scrollHeight + "px";
+
+        if (input.value.trim() !== "") {
+            sendBtn.classList.remove("hidden");
+            mic.classList.add("hidden");
+            sendBtn.disabled = false;
+            sendBtn.classList.remove("opacity-50", "cursor-not-allowed");
+        } else {
+            sendBtn.classList.add("hidden");
+            mic.classList.remove("hidden");
+            sendBtn.disabled = true;
+            sendBtn.classList.add("opacity-50", "cursor-not-allowed");
+        }
+    }
+
+    input.addEventListener("input", adjustTextareaHeight);
+    document.addEventListener("DOMContentLoaded", adjustTextareaHeight);
+
+
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const bars = document.getElementById("bars");
+        const sidebar2 = document.getElementById("sidebar-2");
+        const bgBlack = document.getElementById("bg-black");
+
+        bars.addEventListener("click", () => {
+            sidebar2.classList.remove("-translate-x-full");
+            sidebar2.classList.add("translate-x-0");
+            bgBlack.classList.toggle("hidden");
+        });
+        bgBlack.addEventListener("click", () => {
+            sidebar2.classList.remove("translate-x-0");
+            sidebar2.classList.add("-translate-x-full");
+            bgBlack.classList.add("hidden");
+            myProfile.classList.add("hidden");
+            myprofileedit.classList.add("hidden");
+        });
+
+        const textarea = document.getElementById("messageInput");
+
+        textarea.addEventListener("input", () => {
+            textarea.style.height = "auto"; // qayta hisoblash uchun reset
+            textarea.style.height = textarea.scrollHeight + "px"; // kontent bo‘yicha balandlik
+        });
+
+        const mic = document.getElementById("mic");
+        const sendBtn = document.getElementById("send-btn");
+
+        textarea.addEventListener("input", function () {
+            if (textarea.value.trim() !== "") {
+                // xabar yozilsa -> mic yashirin, send chiqadi
+                sendBtn.classList.remove("hidden");
+                mic.classList.add("hidden");
+                sendBtn.disabled = false;
+                sendBtn.classList.remove("opacity-50", "cursor-not-allowed");
+            } else {
+                // input bo‘sh -> mic chiqadi, send yashirin
+                sendBtn.classList.add("hidden");
+                mic.classList.remove("hidden");
+                sendBtn.disabled = true;
+                sendBtn.classList.add("opacity-50", "cursor-not-allowed");
+            }
+        });
+    }); 
+</script>
+{% endblock %}

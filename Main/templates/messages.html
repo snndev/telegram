@@ -1,0 +1,47 @@
+<!-- Toast Notifications -->
+<div id="toast-container" class="fixed top-5 left-1/2 transform -translate-x-1/2 space-y-2 z-50"></div>
+
+{% if messages %}
+<script>
+    const messages = [
+        {% for message in messages %}
+        { text: "{{ message|escapejs }}", level: "{{ message.level_tag|escapejs }}" }{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    function showToast(message, type = "success") {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+
+        // Tailwind bilan ranglash
+        let bgColor = "bg-green-500"; // default success
+        if(type === "error") bgColor = "bg-red-500";
+        else if(type === "warning") bgColor = "bg-yellow-500";
+
+        toast.className = `
+            px-4 py-2 rounded shadow text-white ${bgColor}
+            animate-slide-down
+        `;
+        toast.textContent = message;
+        container.appendChild(toast);
+
+        // 3 soniyadan keyin tepaga chiqib ketish animatsiyasi
+        setTimeout(() => {
+            toast.classList.add('animate-slide-up');
+            toast.addEventListener('animationend', () => toast.remove());
+        }, 3000);
+    }
+
+    messages.forEach(msg => showToast(msg.text, msg.level));
+
+    // Animatsiyalar
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes slide-down { from { opacity:0; transform: translateY(-20px);} to { opacity:1; transform: translateY(0);} }
+        @keyframes slide-up { from { opacity:1; transform: translateY(0);} to { opacity:0; transform: translateY(-20px);} }
+        .animate-slide-down { animation: slide-down 0.3s ease forwards; }
+        .animate-slide-up { animation: slide-up 0.3s ease forwards; }
+    `;
+    document.head.appendChild(style);
+</script>
+{% endif %}

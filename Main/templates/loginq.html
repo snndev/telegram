@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="{% static 'img/telegram.png' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body
+    class="min-h-screen flex items-center justify-center bg-gray-900 font-sans">
+    {% include 'messages.html' %}
+    <div class="flex flex-col max-w-[408px] pt-[96px] pb-[16px] px-[16px]">
+        <div class="flex justify-center">
+            <img class="w-[280px] h-[280px] rounded-[25px]" src="{% static 'img/qr-code.png' %}" alt="QR Code">
+        </div>
+        <h1 class="text-xl font-semibold text-white mt-[24px] mb-[16px] text-center">Log in to Telegram by QR Code</h1>
+        <div class="max-w-[320px] px-[28px] mb-[16px]">
+            <ol class="text-left text-gray-300 space-y-3 font-medium">
+                <li class="flex items-start my-[12px]">
+                    <span
+                        class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">1</span>
+                    <span>Open Telegram on your phone</span>
+                </li>
+                <li class="flex items-start my-[12px]">
+                    <span
+                        class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">2</span>
+                    <span>Go to Settings > Devices > Link Desktop Device</span>
+                </li>
+                <li class="flex items-start my-[12px]">
+                    <span
+                        class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0">3</span>
+                    <span>Point your phone at this screen to confirm login</span>
+                </li>
+            </ol>
+        </div>
+        <a href="{% url 'login' %}" class="mt-[40px] p-[10px] text-center hover:bg-[#28272E] rounded-[12px] cursor-pointer inline-block">
+            <p class="text-[#8774e1] font-medium uppercase">Login in by phone number</p>
+        </a>
+    </div>
+</body>
+
+</html>
